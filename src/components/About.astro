@@ -1,0 +1,124 @@
+---
+// "About me" section with contact details and "My Story".
+import SectionTitle from './SectionTitle.astro';
+import Icon from './Icon.astro';
+import { site } from '../data/site.js';
+
+const details = [
+  { label: 'Email', value: site.email, href: `mailto:${site.email}` },
+  { label: 'LinkedIn', value: site.linkedin.user, href: site.linkedin.url, icon: 'linkedin' },
+  { label: 'Location', value: site.location },
+  { label: 'GitHub', value: site.github.user, href: site.github.url, icon: 'github' },
+];
+---
+
+<section class="section" id="about">
+  <div class="container">
+    <SectionTitle
+      title="About me"
+      intro="Hi! I'm Sahil, a Software Developer and Computer Programming & Analysis professional, passionate about building interactive applications and optimizing performance."
+    />
+
+    <dl class="details" data-reveal>
+      {
+        details.map((d) => (
+          <div class="row">
+            <dt>{d.label} :</dt>
+            <dd>
+              {d.href ? (
+                <a href={d.href} target={d.icon ? '_blank' : undefined} rel="noopener noreferrer">
+                  {d.value}
+                  {d.icon && <Icon name={d.icon} size={15} />}
+                </a>
+              ) : (
+                d.value
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <div class="story" data-reveal>
+      <h3>My Story</h3>
+      <div class="story-text">
+        <p>
+          I graduated with an Advanced Diploma in Computer Programming & Analysis from Niagara College (2023-2025),
+          focusing on software development, system analysis, and database management using industry best practices.
+        </p>
+        <p>
+          My expertise spans multiple programming languages including C, C++, C#, Python, JavaScript, and R. I specialize
+          in ASP.NET MVC development, creating full-stack web applications with Entity Framework, and building interactive
+          UWP applications. I'm passionate about object-oriented design, event-driven programming, and database
+          optimization.
+        </p>
+        <p>
+          I've worked on several projects including a Gym Management System, a Choir & Volunteer Management System for
+          Tomorrows Voices, and a 2D game with physics engine. Currently, I'm also working as a Store Associate at
+          Dollarama, which has helped me develop strong communication and customer service skills.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 0.9rem 2rem;
+    padding-bottom: 2.5rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+
+  dt {
+    font-weight: 600;
+    min-width: 6rem;
+  }
+
+  dd {
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  dd a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s;
+  }
+
+  dd a:hover {
+    color: var(--accent);
+  }
+
+  /* On wide screens the story heading sits left of the text */
+  .story {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) 3fr;
+    gap: 1.5rem 3rem;
+  }
+
+  .story h3 {
+    font-size: var(--fs-h3);
+  }
+
+  .story-text {
+    display: grid;
+    gap: 1.1rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 760px) {
+    .story {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

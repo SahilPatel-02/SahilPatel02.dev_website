@@ -1,0 +1,62 @@
+---
+// One entry in a ResumeSection: title, optional date / organisation, text, and "Label: value" facts.
+interface Props {
+  title: string;
+  date?: string;
+  org?: string;
+  details?: string[];
+  facts?: [string, string][];
+}
+const { title, date, org, details = [], facts = [] } = Astro.props;
+---
+
+<article class="item">
+  <div class="head">
+    <h3>{title}</h3>
+    {date && <span class="date">{date}</span>}
+  </div>
+  {org && <p class="org">{org}</p>}
+  {details.map((d) => <p>{d}</p>)}
+  {
+    facts.map(([label, value]) => (
+      <p>
+        <strong>{label}:</strong> {value}
+      </p>
+    ))
+  }
+</article>
+
+<style>
+  .item {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+  }
+
+  h3 {
+    font-size: 1.15rem;
+  }
+
+  .date {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .org {
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  strong {
+    color: var(--text);
+  }
+</style>

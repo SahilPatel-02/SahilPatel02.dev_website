@@ -1,0 +1,20 @@
+---
+// Top of the inner pages (Projects, Resume, Contact): big title + subtitle.
+// Anything placed inside <PageHeader>...</PageHeader> (e.g. a button) shows underneath.
+import SectionTitle from './SectionTitle.astro';
+const { title, subtitle } = Astro.props;
+---
+
+<section class="page-header">
+  <div class="container">
+    <SectionTitle as="h1" title={title} intro={subtitle}>
+      <slot />
+    </SectionTitle>
+  </div>
+</section>
+
+<style>
+  .page-header {
+    padding-top: calc(clamp(8rem, 14vw, 11rem) + var(--safe-top));
+  }
+</style>

@@ -1,0 +1,78 @@
+---
+// Floating light/dark switch (bottom-right corner).
+import Icon from './Icon.astro';
+---
+
+<button class="theme-toggle" type="button" aria-label="Toggle dark mode" data-theme-toggle>
+  <span class="track">
+    <span class="handle">
+      <span class="icon sun"><Icon name="sun" size={14} /></span>
+      <span class="icon moon"><Icon name="moon" size={14} /></span>
+    </span>
+  </span>
+</button>
+
+<script>
+  import '../scripts/theme.js';
+</script>
+
+<style>
+  .theme-toggle {
+    position: fixed;
+    right: calc(1.25rem + env(safe-area-inset-right, 0px));
+    bottom: calc(1.25rem + var(--safe-bottom));
+    z-index: 90;
+    transition: opacity 0.3s, transform 0.3s var(--ease);
+  }
+
+  /* Hidden while the footer is on screen or a popup is open */
+  .theme-toggle.is-hidden {
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+  }
+
+  .track {
+    display: block;
+    width: 64px;
+    height: 34px;
+    padding: 3px;
+    border-radius: var(--pill);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .handle {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    transition: transform 0.4s var(--ease);
+  }
+
+  :global([data-theme='dark']) .handle {
+    transform: translateX(30px);
+  }
+
+  .icon {
+    position: absolute;
+    display: grid;
+    transition: opacity 0.3s, transform 0.4s var(--ease);
+  }
+
+  .moon,
+  :global([data-theme='dark']) .sun {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+  }
+
+  :global([data-theme='dark']) .moon {
+    opacity: 1;
+    transform: none;
+  }
+</style>

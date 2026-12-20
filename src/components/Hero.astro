@@ -1,0 +1,107 @@
+---
+// Home page hero: "SOFTWARE" | photo | "DEVELOPER".
+import Portrait from './Portrait.astro';
+import { site } from '../data/site.js';
+---
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="left" data-reveal>
+      <p class="name">{site.name}</p>
+      <h1 class="display big">Software <span class="visually-hidden">Developer</span></h1>
+    </div>
+
+    <div class="center" data-reveal>
+      <Portrait eager />
+    </div>
+
+    <div class="right" data-reveal>
+      <p class="display big" aria-hidden="true">Developer</p>
+      <p class="intro">
+        I'm a Software Developer based in Canada, passionate about building interactive applications and optimizing
+        performance using modern technologies.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding-block: calc(7rem + var(--safe-top)) 5rem;
+  }
+
+  /* Three columns on wide screens */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 380px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .name {
+    font-size: clamp(1rem, 1.5vw, 1.4rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 1.25rem;
+  }
+
+  /* The side columns are "containers", so the big words can size themselves
+     to the column width (cqi = 1% of the column) and never spill out. */
+  .left,
+  .right {
+    container-type: inline-size;
+    width: 100%;
+  }
+
+  .big {
+    font-size: min(var(--fs-hero), 23cqi);
+  }
+
+  .right .big {
+    margin-bottom: 1.25rem;
+  }
+
+  .intro {
+    max-width: 26rem;
+    font-size: clamp(1rem, 1.2vw, 1.15rem);
+    font-weight: 300;
+    color: var(--text-muted);
+  }
+
+  /* Tablets & phones: stack the three blocks, centred */
+  @media (max-width: 860px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+      gap: 2rem;
+    }
+
+    .left {
+      text-align: center;
+    }
+
+    .big {
+      font-size: min(var(--fs-hero), 19cqi);
+    }
+
+    .center {
+      width: min(78vw, 340px);
+    }
+
+    .intro {
+      margin-inline: auto;
+    }
+  }
+
+  /* Landscape phones: short screens shouldn't force a full-height hero */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+      min-height: auto;
+    }
+  }
+</style>

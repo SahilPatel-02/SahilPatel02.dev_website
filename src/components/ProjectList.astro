@@ -1,0 +1,42 @@
+---
+// The list of project cards + their popups.
+// stack = true (Projects page): cards stick to the top and pile up as you scroll.
+import ProjectCard from './ProjectCard.astro';
+import ProjectDialog from './ProjectDialog.astro';
+import Lightbox from './Lightbox.astro';
+import { projects } from '../data/projects.js';
+
+const { stack = false } = Astro.props;
+---
+
+<div class:list={['list', { stack }]}>
+  {projects.map((project, i) => <ProjectCard project={project} index={i} />)}
+</div>
+
+{projects.map((project) => <ProjectDialog project={project} />)}
+<Lightbox />
+
+<script>
+  import '../scripts/projects.js';
+</script>
+
+<style>
+  .list {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  /* Sticky stacking: each card sticks a little lower than the one before it */
+  .stack :global(.card) {
+    position: sticky;
+    top: calc(6.5rem + var(--i) * 1.25rem);
+  }
+
+  /* No stacking on short screens (landscape phones) — there's no room */
+  @media (max-height: 640px) {
+    .stack :global(.card) {
+      position: relative;
+      top: auto;
+    }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+// Big uppercase section heading + optional intro paragraph.
+// <SectionTitle title="Core Skills" intro="..." />   (use as="h1" for a page's main title)
+interface Props {
+  title: string;
+  intro?: string;
+  as?: 'h1' | 'h2';
+  center?: boolean;
+}
+const { title, intro, as: Tag = 'h2', center = false } = Astro.props;
+---
+
+<div class:list={['heading', { center }]} data-reveal>
+  <Tag class="display title">{title}</Tag>
+  {intro && <p class="lead">{intro}</p>}
+  <slot />
+</div>
+
+<style>
+  .heading {
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .title {
+    font-size: var(--fs-h2);
+    margin-bottom: 1.25rem;
+  }
+
+  h1.title {
+    font-size: var(--fs-h1);
+  }
+
+  .center {
+    text-align: center;
+  }
+
+  .center .lead {
+    margin-inline: auto;
+  }
+</style>

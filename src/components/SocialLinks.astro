@@ -1,0 +1,46 @@
+---
+// GitHub / LinkedIn / Email icon links. Used in the footer.
+import Icon from './Icon.astro';
+import { site } from '../data/site.js';
+
+const links = [
+  { name: 'GitHub', icon: 'github', href: site.github.url },
+  { name: 'LinkedIn', icon: 'linkedin', href: site.linkedin.url },
+  { name: 'Email', icon: 'mail', href: `mailto:${site.email}` },
+];
+---
+
+<ul class="social">
+  {
+    links.map((l) => (
+      <li>
+        <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
+          <Icon name={l.icon} size={18} />
+          <span>{l.name}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 500;
+    opacity: 0.9;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  a:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+</style>
