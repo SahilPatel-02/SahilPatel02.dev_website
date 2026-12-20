@@ -1,0 +1,28 @@
+---
+// Home page = a stack of section components. Each one lives in src/components.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import CoreSkills from '../components/CoreSkills.astro';
+import About from '../components/About.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import ProjectList from '../components/ProjectList.astro';
+import ContactSection from '../components/ContactSection.astro';
+---
+
+<BaseLayout title="Home">
+  <Hero />
+  <CoreSkills />
+  <About />
+
+  <section class="section section--alt" id="projects">
+    <div class="container">
+      <SectionTitle
+        title="Featured projects"
+        intro="These selected projects showcase my skills in web development, desktop applications, and data visualization. Each project demonstrates my ability to solve real world problems using modern technologies and best practices."
+      />
+      <ProjectList />
+    </div>
+  </section>
+
+  <ContactSection />
+</BaseLayout>

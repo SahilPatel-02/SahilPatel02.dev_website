@@ -1,0 +1,132 @@
+---
+// One project card. Clicking anywhere on it opens that project's popup (ProjectDialog).
+import { Image } from 'astro:assets';
+
+interface Props {
+  project: (typeof import('../data/projects.js'))['projects'][number];
+  index: number;
+}
+const { project, index } = Astro.props;
+---
+
+<article class="card" style={`--i:${index}`} data-reveal>
+  <div class="media">
+    <Image
+      src={project.cover}
+      alt={project.coverAlt}
+      widths={[480, 800, 1200]}
+      sizes="(max-width: 960px) 92vw, 600px"
+      class="cover"
+    />
+  </div>
+
+  <div class="info">
+    <span class="chip chip--accent">{project.category}</span>
+    <h3 class="display title">{project.title}</h3>
+    <p class="summary">{project.summary}</p>
+    <ul class="tags">{project.tags.map((t) => <li class="chip">{t}</li>)}</ul>
+    <!-- This button stretches over the whole card (see .open::after) -->
+    <button class="open" type="button" data-open-project={project.id}>
+      View project <span aria-hidden="true">→</span>
+    </button>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .media {
+    --pad: clamp(1rem, 3vw, 2rem);
+    position: relative;
+    min-height: 100%;
+    aspect-ratio: 16 / 11;
+    background: var(--bg-alt);
+    overflow: hidden;
+  }
+
+  /* The screenshot fits inside the grey box whatever its shape (wide or tall) */
+  .cover {
+    position: absolute;
+    top: var(--pad);
+    left: var(--pad);
+    width: calc(100% - 2 * var(--pad));
+    height: calc(100% - 2 * var(--pad));
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    transition: transform 0.6s var(--ease);
+  }
+
+  .card:hover .cover {
+    transform: scale(1.04);
+  }
+
+  .info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: clamp(1.5rem, 3vw, 2.75rem);
+  }
+
+  .title {
+    font-size: clamp(1.75rem, 2.5vw + 1rem, 2.75rem);
+  }
+
+  .summary {
+    color: var(--text-muted);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .open {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .open span {
+    display: inline-block;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .card:hover .open span {
+    transform: translateX(4px);
+  }
+
+  .open::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Tablets & phones: image on top, text underneath */
+  @media (max-width: 960px) {
+    .card {
+      grid-template-columns: 1fr;
+    }
+
+    .media {
+      aspect-ratio: 16 / 10;
+    }
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+// "Available for work" text with a pulsing green dot.
+---
+
+<span class="available">
+  Available for work
+  <span class="dot" aria-hidden="true"></span>
+</span>
+
+<style>
+  .available {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+  }
+
+  /* The ring is a pseudo-element that grows and fades out, forever */
+  .dot::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border: 2px solid var(--success);
+    border-radius: 50%;
+    animation: pulse 2s ease-out infinite;
+  }
+
+  @keyframes pulse {
+    from {
+      transform: scale(0.6);
+      opacity: 1;
+    }
+    to {
+      transform: scale(1.8);
+      opacity: 0;
+    }
+  }
+</style>

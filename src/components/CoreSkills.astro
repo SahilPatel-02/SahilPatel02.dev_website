@@ -1,0 +1,38 @@
+---
+// "Core Skills" section: heading + a grid of SkillCards built from data/skills.js
+import SectionTitle from './SectionTitle.astro';
+import SkillCard from './SkillCard.astro';
+import { coreSkills } from '../data/skills.js';
+---
+
+<section class="section section--alt">
+  <div class="container">
+    <SectionTitle
+      title="Core Skills"
+      intro="Detail oriented Computer Programming & Analysis professional with hands on experience in C#, UWP, and ASP.NET MVC. Skilled in object-oriented design, event-driven programming, and database management."
+    />
+    <div class="grid">
+      {coreSkills.map((skill, i) => <SkillCard number={i + 1} {...skill} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* 1 column on phones, 2 on tablets/laptops, 4 in a row on very wide screens */
+  .grid {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  @media (min-width: 700px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1920px) {
+    .grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

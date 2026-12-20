@@ -1,0 +1,103 @@
+---
+// The profile photo with the orange waving "Hi 👋🏼" bubble.
+// Used in the hero and in the "Let's work together" section.
+import { Image } from 'astro:assets';
+import profile from '../assets/images/profile.jpg';
+
+interface Props {
+  eager?: boolean; // true for the hero, so it loads right away
+}
+const { eager = false } = Astro.props;
+---
+
+<div class="portrait">
+  <Image
+    src={profile}
+    alt="Sahil Patel"
+    widths={[360, 540, 760]}
+    sizes="(max-width: 860px) 80vw, 380px"
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    class="photo"
+  />
+  <div class="hi" aria-hidden="true">
+    <span class="hi-text">Hi</span>
+    <span class="hi-hand">👋🏼</span>
+  </div>
+</div>
+
+<style>
+  .portrait {
+    position: relative;
+    width: min(100%, 380px);
+    margin-inline: auto;
+  }
+
+  .photo {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Orange circle; "Hi" and the hand take turns fading in */
+  .hi {
+    position: absolute;
+    left: clamp(-45px, -6vw, -20px);
+    bottom: clamp(-50px, -6vw, -28px);
+    display: grid;
+    place-items: center;
+    width: clamp(84px, 12vw, 115px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: 0 12px 30px rgba(255, 102, 0, 0.45);
+    transition: transform 0.3s var(--ease);
+  }
+
+  .portrait:hover .hi {
+    transform: scale(1.08);
+  }
+
+  .hi > span {
+    grid-area: 1 / 1; /* both sit on top of each other */
+    opacity: 0;
+    animation: swap 4s ease-in-out infinite;
+  }
+
+  .hi-text {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+  }
+
+  .hi-hand {
+    font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+    transform-origin: 70% 70%;
+    animation-name: swap, wave;
+    animation-delay: 2s;
+  }
+
+  @keyframes swap {
+    0%,
+    45%,
+    100% {
+      opacity: 0;
+    }
+    5%,
+    40% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes wave {
+    15%,
+    35% {
+      transform: rotate(20deg);
+    }
+    25% {
+      transform: rotate(-20deg);
+    }
+  }
+</style>

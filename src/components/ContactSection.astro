@@ -1,0 +1,43 @@
+---
+// "Let's work together": portrait on the left, contact form on the right.
+import Portrait from './Portrait.astro';
+import ContactForm from './ContactForm.astro';
+import SectionTitle from './SectionTitle.astro';
+---
+
+<section class="section" id="contact">
+  <div class="container grid">
+    <div class="photo" data-reveal><Portrait /></div>
+    <div>
+      <SectionTitle
+        title="Let's work together"
+        intro="Let's build something impactful together whether it's your brand, your website, or your next big idea."
+      />
+      <div data-reveal><ContactForm /></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .photo {
+    padding-inline: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+
+    .photo {
+      width: min(80vw, 320px);
+      margin-inline: auto;
+    }
+  }
+</style>

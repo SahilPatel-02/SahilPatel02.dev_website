@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ResumeSection from '../components/ResumeSection.astro';
+import ResumeItem from '../components/ResumeItem.astro';
+import { site } from '../data/site.js';
+import { objective, technicalSkills, education, keyProjects, experience, additional } from '../data/resume.js';
+---
+
+<BaseLayout title="Resume">
+  <PageHeader title="Resume" subtitle="A summary of my experience, skills, and education.">
+    <a href={site.resumePdf} class="btn download" download="SahilPatel_Resume.pdf">Download PDF Resume</a>
+  </PageHeader>
+
+  <div class="container resume">
+    <ResumeSection title="Career Objective">
+      <p>{objective}</p>
+    </ResumeSection>
+
+    <ResumeSection title="Technical Skills">
+      <div class="skills">
+        {
+          technicalSkills.map((group) => (
+            <div>
+              <h3>{group.title}</h3>
+              <ul class="tags">{group.tags.map((t) => <li class="chip">{t}</li>)}</ul>
+            </div>
+          ))
+        }
+      </div>
+    </ResumeSection>
+
+    <ResumeSection title="Education">
+      {education.map((item) => <ResumeItem {...item} />)}
+    </ResumeSection>
+
+    <ResumeSection title="Key Projects">
+      {keyProjects.map((item) => <ResumeItem {...item} />)}
+    </ResumeSection>
+
+    <ResumeSection title="Work Experience">
+      {experience.map((item) => <ResumeItem {...item} />)}
+    </ResumeSection>
+
+    <ResumeSection title="Additional Information">
+      <ResumeItem title="Languages" details={[additional.languages]} />
+      <ResumeItem title="Certifications" details={[additional.certifications]} />
+      <article class="links">
+        <h3>Links</h3>
+        <p><strong>GitHub Portfolio:</strong> <a href={site.github.url} target="_blank" rel="noopener noreferrer">github.com/{site.github.user}</a></p>
+        <p><strong>Personal Website:</strong> <a href={site.website}>sahilpatel02.dev</a></p>
+      </article>
+    </ResumeSection>
+  </div>
+</BaseLayout>
+
+<style>
+  .download {
+    margin-top: 0.5rem;
+  }
+
+  .resume {
+    padding-bottom: var(--section-y);
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.75rem 2rem;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    color: var(--text);
+  }
+
+  .links {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .links strong {
+    color: var(--text);
+  }
+
+  .links a {
+    color: var(--accent);
+  }
+
+  .links a:hover {
+    text-decoration: underline;
+  }
+</style>

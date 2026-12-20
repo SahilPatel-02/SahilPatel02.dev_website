@@ -1,0 +1,212 @@
+---
+// The popup with full project details. It uses the browser's built-in <dialog>,
+// which gives us the dark backdrop, Esc-to-close and keyboard focus for free.
+import { Image, getImage } from 'astro:assets';
+
+const { project } = Astro.props;
+// A large version of each screenshot for the full-screen gallery (Lightbox).
+const fullImages = await Promise.all(project.images.map((img) => getImage({ src: img, width: 1800 })));
+---
+
+<dialog class="dialog" id={`project-${project.id}`} aria-labelledby={`project-${project.id}-title`}>
+  <div class="panel">
+    <div class="close-wrap">
+      <button class="close" type="button" aria-label="Close" data-close>&times;</button>
+    </div>
+
+    <header>
+      <span class="chip chip--accent">{project.category}</span>
+      <h2 class="display title" id={`project-${project.id}-title`}>{project.title}</h2>
+    </header>
+
+    <div class="gallery">
+      {
+        project.images.map((img, i) => (
+          <button type="button" class="thumb" data-gallery={project.id} data-index={i} data-full={fullImages[i].src}>
+            <Image src={img} alt={`${project.title} screenshot ${i + 1}`} widths={[400, 700]} sizes="(max-width: 700px) 90vw, 400px" />
+          </button>
+        ))
+      }
+    </div>
+
+    <p class="desc">{project.description}</p>
+
+    <h3>Technologies Used</h3>
+    <ul class="chips">{project.technologies.map((t) => <li class="chip">{t}</li>)}</ul>
+
+    <h3>Skills Highlighted</h3>
+    <ul class="skills">{project.skills.map((s) => <li>{s}</li>)}</ul>
+
+    {
+      project.link && (
+        <a href={project.link} class="btn live" target="_blank" rel="noopener noreferrer">
+          View live project
+        </a>
+      )
+    }
+  </div>
+</dialog>
+
+<style>
+  .dialog {
+    width: min(100% - 1.5rem, 960px);
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-lg);
+    overscroll-behavior: contain;
+  }
+
+  .dialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  /* Open animation */
+  .dialog[open] {
+    animation: rise 0.4s var(--ease);
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+    }
+  }
+
+  .panel {
+    position: relative;
+    padding: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  /* Zero-height sticky strip, so the X stays visible while scrolling a long popup */
+  .close-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: 0;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -0.25rem -0.25rem 0 0;
+    border-radius: 50%;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    font-size: 1.6rem;
+    line-height: 1;
+    transition: background-color 0.2s, color 0.2s, transform 0.3s var(--ease);
+  }
+
+  .close:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+    transform: rotate(90deg);
+  }
+
+  header {
+    margin-bottom: 1.75rem;
+    padding-right: 3.5rem;
+  }
+
+  .title {
+    margin-top: 0.75rem;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .thumb {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    cursor: zoom-in;
+  }
+
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .thumb:hover img {
+    transform: scale(1.05);
+  }
+
+  /* A project with one image shows it large */
+  .gallery:has(.thumb:only-child) {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery:has(.thumb:only-child) .thumb img {
+    object-fit: contain;
+  }
+
+  .desc {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 2rem;
+    color: var(--text-muted);
+  }
+
+  .skills li::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 700;
+    margin-right: 0.6rem;
+  }
+
+  /* Phones: the popup fills the screen like a sheet */
+  @media (max-width: 600px) {
+    .dialog {
+      width: 100%;
+      max-width: 100%;
+      max-height: 100dvh;
+      height: 100dvh;
+      border-radius: 0;
+    }
+
+    .panel {
+      padding-top: calc(1.25rem + var(--safe-top));
+      padding-bottom: calc(1.5rem + var(--safe-bottom));
+    }
+
+    .live {
+      width: 100%;
+    }
+  }
+</style>

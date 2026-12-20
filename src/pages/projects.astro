@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ProjectList from '../components/ProjectList.astro';
+---
+
+<BaseLayout title="Projects">
+  <PageHeader
+    title="Featured projects"
+    subtitle="These selected projects showcase my skills in web development, desktop applications, and data visualization. Each project demonstrates my ability to solve real-world problems using modern technologies and best practices."
+  />
+  <section class="container stack-section">
+    <ProjectList stack />
+  </section>
+</BaseLayout>
+
+<style>
+  .stack-section {
+    padding-bottom: var(--section-y);
+  }
+</style>

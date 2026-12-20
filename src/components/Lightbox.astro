@@ -1,0 +1,99 @@
+---
+// Full-screen image viewer with previous / next buttons (opened from a project popup).
+---
+
+<dialog class="lightbox" data-lightbox aria-label="Image viewer">
+  <button class="btn-round close" type="button" aria-label="Close" data-lb-close>&times;</button>
+  <button class="btn-round nav prev" type="button" aria-label="Previous image" data-lb-prev>‹</button>
+  <img alt="" data-lb-img />
+  <button class="btn-round nav next" type="button" aria-label="Next image" data-lb-next>›</button>
+  <p class="counter" data-lb-counter></p>
+</dialog>
+
+<style>
+  .lightbox {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: rgba(0, 0, 0, 0.94);
+    color: #fff;
+  }
+
+  .lightbox[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  .lightbox::backdrop {
+    background: transparent;
+  }
+
+  img {
+    max-width: min(92vw, 1600px);
+    max-height: 82dvh;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  .btn-round {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 1.8rem;
+    line-height: 1;
+    transition: background-color 0.2s;
+  }
+
+  .btn-round:hover {
+    background: var(--accent);
+  }
+
+  .close {
+    top: calc(1rem + var(--safe-top));
+    right: 1rem;
+  }
+
+  .nav {
+    top: 50%;
+    translate: 0 -50%;
+  }
+
+  .prev {
+    left: 1rem;
+  }
+
+  .next {
+    right: 1rem;
+  }
+
+  .counter {
+    position: absolute;
+    bottom: calc(1.25rem + var(--safe-bottom));
+    left: 50%;
+    translate: -50% 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  /* Phones: arrows move to the bottom so they don't cover the picture */
+  @media (max-width: 600px) {
+    .nav {
+      top: auto;
+      bottom: calc(0.75rem + var(--safe-bottom));
+      translate: none;
+    }
+  }
+
+  .lightbox[data-single] .nav,
+  .lightbox[data-single] .counter {
+    display: none;
+  }
+</style>
